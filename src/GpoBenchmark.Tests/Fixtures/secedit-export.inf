@@ -1,0 +1,11 @@
+[Unicode]
+Unicode=yes
+[System Access]
+MinimumPasswordLength = 14
+[Privilege Rights]
+SeDenyNetworkLogonRight = *S-1-5-113
+[Registry Values]
+MACHINE\System\CurrentControlSet\Control\Lsa\NoLMHash=4,1
+[Version]
+signature="$CHICAGO$"
+Revision=1

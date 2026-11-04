@@ -1,0 +1,57 @@
+<Window x:Class="GpoBenchmark.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="GPO Benchmark" Height="720" Width="1100"
+        Background="#0F1419" Foreground="#E7ECF3">
+  <DockPanel Margin="16">
+    <StackPanel DockPanel.Dock="Top" Orientation="Vertical" Margin="0,0,0,12">
+      <TextBlock Text="GPO Benchmark" FontSize="22" FontWeight="SemiBold" Margin="0,0,0,8"/>
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*"/>
+          <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <TextBlock Text="Baseline" VerticalAlignment="Center" Margin="0,0,8,8"/>
+        <ComboBox x:Name="BaselineCombo" Grid.Column="1" Width="360" Margin="0,0,0,8" HorizontalAlignment="Left"/>
+        <TextBlock Text="Input (GPO backup / PolicyRules / JSON)" Grid.Row="1" VerticalAlignment="Center" Margin="0,0,8,8"/>
+        <DockPanel Grid.Row="1" Grid.Column="1" Margin="0,0,0,8">
+          <Button x:Name="BrowseBtn" Content="Browse…" DockPanel.Dock="Right" Padding="12,4" Margin="8,0,0,0" Click="Browse_Click"/>
+          <TextBox x:Name="InputPath" MinWidth="320"/>
+        </DockPanel>
+        <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal">
+          <Button x:Name="RunBtn" Content="Compare" Padding="16,6" Click="Run_Click" Background="#3B82F6" Foreground="White" BorderThickness="0"/>
+          <Button Content="Export HTML" Padding="12,6" Margin="8,0,0,0" Click="ExportHtml_Click"/>
+          <Button Content="Export PDF" Padding="12,6" Margin="8,0,0,0" Click="ExportPdf_Click"/>
+          <Button Content="Export JSON" Padding="12,6" Margin="8,0,0,0" Click="ExportJson_Click"/>
+        </StackPanel>
+      </Grid>
+      <TextBlock x:Name="ScoreSummary" Margin="0,12,0,0" FontSize="14"/>
+      <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+        <TextBlock Text="Filter:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+        <ComboBox x:Name="StatusFilter" Width="140" SelectionChanged="Filter_Changed"/>
+        <ComboBox x:Name="CategoryFilter" Width="180" Margin="8,0,0,0" SelectionChanged="Filter_Changed"/>
+      </StackPanel>
+    </StackPanel>
+    <DataGrid x:Name="ResultsGrid" AutoGenerateColumns="False" IsReadOnly="True"
+              Background="#1A2332" Foreground="#E7ECF3" RowBackground="#1A2332"
+              AlternatingRowBackground="#1F2B3D" BorderBrush="#2A3544"
+              HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+              HorizontalGridLinesBrush="#2A3544">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="#" Binding="{Binding Id}" Width="40"/>
+        <DataGridTextColumn Header="Setting" Binding="{Binding Setting}" Width="2*"/>
+        <DataGridTextColumn Header="Category" Binding="{Binding Category}" Width="80"/>
+        <DataGridTextColumn Header="Expected" Binding="{Binding Expected}" Width="*"/>
+        <DataGridTextColumn Header="Actual" Binding="{Binding Actual}" Width="*"/>
+        <DataGridTextColumn Header="Pts" Binding="{Binding Points}" Width="50"/>
+        <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="110"/>
+        <DataGridTextColumn Header="Registry / path" Binding="{Binding RegistryKey}" Width="*"/>
+      </DataGrid.Columns>
+    </DataGrid>
+  </DockPanel>
+</Window>

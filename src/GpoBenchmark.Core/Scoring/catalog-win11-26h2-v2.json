@@ -1,0 +1,600 @@
+{
+  "version": 1,
+  "baseline_id": "win11-26h2-v2",
+  "points": {
+    "0": "Control removed or explicitly disabled",
+    "1": "Weakened but partly mitigated",
+    "1.5": "Control on but without UEFI lock (MS ships with lock)",
+    "2": "Matches Microsoft baseline posture",
+    "3": "Stronger than Microsoft"
+  },
+  "categories": [
+    {
+      "key": "cred",
+      "label": "Credential protection",
+      "weight": 20
+    },
+    {
+      "key": "auth",
+      "label": "Authentication (NTLM/Kerberos/LDAP)",
+      "weight": 15
+    },
+    {
+      "key": "net",
+      "label": "Network protocols / SMB",
+      "weight": 15
+    },
+    {
+      "key": "exp",
+      "label": "Exploit / attack surface (ASR, VBS)",
+      "weight": 15
+    },
+    {
+      "key": "user",
+      "label": "User/admin control (UAC, SmartScreen)",
+      "weight": 10
+    },
+    {
+      "key": "rdp",
+      "label": "Remote access / RDP",
+      "weight": 10
+    },
+    {
+      "key": "data",
+      "label": "Data protection (BitLocker/USB)",
+      "weight": 5
+    },
+    {
+      "key": "acct",
+      "label": "Account policy",
+      "weight": 10,
+      "scored": false
+    }
+  ],
+  "notes": [
+    "Scoring method: points 0/1/1.5/2/3; category weights; Microsoft fixed at 100; account policy excluded and weights renormalized over 90.",
+    "This catalog lists high-impact settings used for relative scoring demos. Full baseline match still compares all settings in rules/*.json.",
+    "No organization-specific baselines, names, domains, or branding are included."
+  ],
+  "settings": [
+    {
+      "id": "1",
+      "cat": "user",
+      "setting": "User Account Control: Configure type of Admin Approval Mode",
+      "gpo_path": "Computer Configuration/Windows Settings/Security Settings/Local Policies/Security Options",
+      "ms_label": "2 = Admin Approval Mode with Administrator protection",
+      "kind": "registry",
+      "lookups": [
+        {
+          "hive": "HKLM",
+          "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+          "value": "TypeOfAdminApprovalMode",
+          "full": "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\\TypeOfAdminApprovalMode"
+        }
+      ],
+      "secedit_item": null,
+      "scored": true,
+      "ms_expected": {
+        "data": "2"
+      }
+    },
+    {
+      "id": "2",
+      "cat": "net",
+      "setting": "Mandate the minimum version of SMB (Lanman Server)",
+      "gpo_path": "Computer Configuration/Administrative Templates/Network/Lanman Server",
+      "ms_label": "768 = SMB 3.0.0",
+      "kind": "registry",
+      "lookups": [
+        {
+          "hive": "HKLM",
+          "key": "Software\\Policies\\Microsoft\\Windows\\LanmanServer",
+          "value": "MinSmb2Dialect",
+          "full": "HKLM\\Software\\Policies\\Microsoft\\Windows\\LanmanServer\\MinSmb2Dialect"
+        }
+      ],
+      "secedit_item": null,
+      "scored": true,
+      "ms_expected": {
+        "data": "768"
+      }
+    },
+    {
+      "id": "3",
+      "cat": "net",
+      "setting": "Mandate the minimum version of SMB (Lanman Workstation)",
+      "gpo_path": "Computer Configuration/Administrative Templates/Network/Lanman Workstation",
+      "ms_label": "768 = SMB 3.0.0",
+      "kind": "registry",
+      "lookups": [
+        {
+          "hive": "HKLM",
+          "key": "Software\\Policies\\Microsoft\\Windows\\LanmanWorkstation",
+          "value": "MinSmb2Dialect",
+          "full": "HKLM\\Software\\Policies\\Microsoft\\Windows\\LanmanWorkstation\\MinSmb2Dialect"
+        }
+      ],
+      "secedit_item": null,
+      "scored": true,
+      "ms_expected": {
+        "data": "768"
+      }
+    },
+    {
+      "id": "4",
+      "cat": "net",
+      "setting": "Microsoft network server: Digitally sign communications (always)",
+      "gpo_path": "Computer Configuration/Windows Settings/Security Settings/Local Policies/Security Options",
+      "ms_label": "1 = Enabled",
+      "kind": "registry",
+      "lookups": [
+        {
+          "hive": "HKLM",
+          "key": "System\\CurrentControlSet\\Services\\LanManServer\\Parameters",
+          "value": "requiresecuritysignature",
+          "full": "HKLM\\System\\CurrentControlSet\\Services\\LanManServer\\Parameters\\requiresecuritysignature"
+        }
+      ],
+      "secedit_item": null,
+      "scored": true,
+      "ms_expected": {
+        "data": "1"
+      }
+    },
+    {
+      "id": "5",
+      "cat": "net",
+      "setting": "Configure NetBIOS settings (DNS Client)",
+      "gpo_path": "Computer Configuration/Administrative Templates/Network/DNS Client",
+      "ms_label": "0 = Disable NetBIOS name resolution",
+      "kind": "registry",
+      "lookups": [
+        {
+          "hive": "HKLM",
+          "key": "Software\\Policies\\Microsoft\\Windows NT\\DNSClient",
+          "value": "EnableNetbios",
+          "full": "HKLM\\Software\\Policies\\Microsoft\\Windows NT\\DNSClient\\EnableNetbios"
+        }
+      ],
+      "secedit_item": null,
+      "scored": true,
+      "ms_expected": {
+        "data": "0"
+      }
+    },
+    {
+      "id": "6",
+      "cat": "net",
+      "setting": "NetBT NodeType configuration (MS Security Guide)",
+      "gpo_path": "Computer Configuration/Administrative Templates/MS Security Guide",
+      "ms_label": "2 = P-node",
+      "kind": "registry",
+      "lookups": [
+        {
+          "hive": "HKLM",
+          "key": "SYSTEM\\CurrentControlSet\\Services\\Netbt\\Parameters",
+          "value": "NodeType",
+          "full": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\Netbt\\Parameters\\NodeType"
+        }
+      ],
+      "secedit_item": null,
+      "scored": true,
+      "ms_expected": {
+        "data": "2"
+      }
+    },
+    {
+      "id": "7",
+      "cat": "auth",
+      "setting": "Deny access to this computer from the network",
+      "gpo_path": "Computer Configuration/Windows Settings/Security Settings/Local Policies/User Rights Assignment",
+      "ms_label": "*S-1-5-113 (Local account)",
+      "kind": "secedit",
+      "lookups": [],
+      "secedit_item": "SeDenyNetworkLogonRight",
+      "scored": true,
+      "ms_expected": {
+        "contains": "*S-1-5-113"
+      }
+    },
+    {
+      "id": "8",
+      "cat": "cred",
+      "setting": "Credential Guard GPO (entire GPO: VBS+HVCI+Credential Guard with UEFI lock, Secure Launch, kernel stack protection, MAT)",
+      "gpo_path": "GPO 'MSFT Windows 11 26H2 - Credential Guard'",
+      "ms_label": "Included (UEFI lock)",
+      "kind": "gpo_presence",
+      "lookups": [],
+      "secedit_item": null,
+      "scored": true,
+      "ms_expected": {
+        "gpo_present": true
+      }
+    },
+    {
+      "id": "9",
+      "cat": "exp",
+      "setting": "Turn On Virtualization Based Security",
+      "gpo_path": "Computer Configuration/Administrative Templates/System/Device Guard",
+      "ms_label": "1 (in Credential Guard GPO)",
+      "kind": "registry",
+      "lookups": [
+        {
+          "hive": "HKLM",
+          "key": "SOFTWARE\\Policies\\Microsoft\\Windows\\DeviceGuard",
+          "value": "EnableVirtualizationBasedSecurity",
+          "full": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeviceGuard\\EnableVirtualizationBasedSecurity"
+        }
+      ],
+      "secedit_item": null,
+      "scored": true,
+      "ms_expected": {
+        "data": "1"
+      }
+    },
+    {
+      "id": "10",
+      "cat": "exp",
+      "setting": "Virtualization Based Protection of Code Integrity (HVCI)",
+      "gpo_path": "Computer Configuration/Administrative Templates/System/Device Guard",
+      "ms_label": "1 = Enabled with UEFI lock",
+      "kind": "registry",
+      "lookups": [
+        {
+          "hive": "HKLM",
+          "key": "SOFTWARE\\Policies\\Microsoft\\Windows\\DeviceGuard",
+          "value": "HypervisorEnforcedCodeIntegrity",
+          "full": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeviceGuard\\HypervisorEnforcedCodeIntegrity"
+        }
+      ],
+      "secedit_item": null,
+      "scored": true,
+      "ms_expected": {
+        "data": "1"
+      }
+    },
+    {
+      "id": "11",
+      "cat": "cred",
+      "setting": "Credential Guard Configuration",
+      "gpo_path": "Computer Configuration/Administrative Templates/System/Device Guard",
+      "ms_label": "1 = Enabled with UEFI lock",
+      "kind": "registry",
+      "lookups": [
+        {
+          "hive": "HKLM",
+          "key": "SOFTWARE\\Policies\\Microsoft\\Windows\\DeviceGuard",
+          "value": "LsaCfgFlags",
+          "full": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeviceGuard\\LsaCfgFlags"
+        }
+      ],
+      "secedit_item": null,
+      "scored": true,
+      "ms_expected": {
+        "data": "1"
+      }
+    },
+    {
+      "id": "12",
+      "cat": "cred",
+      "setting": "Configures LSASS to run as a protected process",
+      "gpo_path": "Computer Configuration/Administrative Templates/System/Local Security Authority",
+      "ms_label": "1 = Enabled with UEFI Lock",
+      "kind": "registry",
+      "lookups": [
+        {
+          "hive": "HKLM",
+          "key": "Software\\Policies\\Microsoft\\Windows\\System",
+          "value": "RunAsPPL",
+          "full": "HKLM\\Software\\Policies\\Microsoft\\Windows\\System\\RunAsPPL"
+        }
+      ],
+      "secedit_item": null,
+      "scored": true,
+      "ms_expected": {
+        "data": "1"
+      }
+    },
+    {
+      "id": "13",
+      "cat": "cred",
+      "setting": "LSA Protection (MS Security Guide)",
+      "gpo_path": "Computer Configuration/Administrative Templates/MS Security Guide",
+      "ms_label": "1 = Enabled",
+      "kind": "registry",
+      "lookups": [
+        {
+          "hive": "HKLM",
+          "key": "SYSTEM\\CurrentControlSet\\Control\\Lsa",
+          "value": "RunAsPPL",
+          "full": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa\\RunAsPPL"
+        }
+      ],
+      "secedit_item": null,
+      "scored": true,
+      "ms_expected": {
+        "data": "1"
+      }
+    },
+    {
+      "id": "14",
+      "cat": "exp",
+      "setting": "Configure Attack Surface Reduction rules",
+      "gpo_path": "Computer Configuration/Administrative Templates/Windows Components/Microsoft Defender Antivirus/Microsoft Defender Exploit Guard/Attack Surface Reduction",
+      "ms_label": "Enabled; 14 rules Block (1), 1 rule Warn (2: d1e49aac-8f56-4280-b9ba-993a6d77406c)",
+      "kind": "registry",
+      "lookups": [
+        {
+          "hive": "HKLM",
+          "key": "Software\\Policies\\Microsoft\\Windows Defender\\Windows Defender Exploit Guard\\ASR",
+          "value": "ExploitGuard_ASR_Rules",
+          "full": "HKLM\\Software\\Policies\\Microsoft\\Windows Defender\\Windows Defender Exploit Guard\\ASR\\ExploitGuard_ASR_Rules"
+        }
+      ],
+      "secedit_item": null,
+      "scored": true,
+      "ms_expected": {
+        "data": "1",
+        "present": true
+      }
+    },
+    {
+      "id": "15",
+      "cat": "exp",
+      "setting": "Prevent users and apps from accessing dangerous websites (Network Protection)",
+      "gpo_path": "Computer Configuration/Administrative Templates/Windows Components/Microsoft Defender Antivirus/Microsoft Defender Exploit Guard/Network Protection",
+      "ms_label": "1 = Block",
+      "kind": "registry",
+      "lookups": [
+        {
+          "hive": "HKLM",
+          "key": "Software\\Policies\\Microsoft\\Windows Defender\\Windows Defender Exploit Guard\\Network Protection",
+          "value": "EnableNetworkProtection",
+          "full": "HKLM\\Software\\Policies\\Microsoft\\Windows Defender\\Windows Defender Exploit Guard\\Network Protection\\EnableNetworkProtection"
+        }
+      ],
+      "secedit_item": null,
+      "scored": true,
+      "ms_expected": {
+        "data": "1"
+      }
+    },
+    {
+      "id": "16",
+      "cat": "data",
+      "setting": "Deny write access to removable drives not protected by BitLocker",
+      "gpo_path": "Computer Configuration/Administrative Templates/Windows Components/BitLocker Drive Encryption/Removable Data Drives",
+      "ms_label": "Enabled (RDVDenyWriteAccess=1, RDVDenyCrossOrg=0)",
+      "kind": "registry",
+      "lookups": [
+        {
+          "hive": "HKLM",
+          "key": "System\\CurrentControlSet\\Policies\\Microsoft\\FVE",
+          "value": "RDVDenyWriteAccess",
+          "full": "HKLM\\System\\CurrentControlSet\\Policies\\Microsoft\\FVE\\RDVDenyWriteAccess"
+        },
+        {
+          "hive": "HKLM",
+          "key": "SOFTWARE\\Policies\\Microsoft\\FVE",
+          "value": "RDVDenyCrossOrg",
+          "full": "HKLM\\SOFTWARE\\Policies\\Microsoft\\FVE\\RDVDenyCrossOrg"
+        }
+      ],
+      "secedit_item": null,
+      "scored": true,
+      "ms_expected": {
+        "data": "1"
+      }
+    },
+    {
+      "id": "17",
+      "cat": "rdp",
+      "setting": "Do not allow passwords to be saved (RD Connection Client)",
+      "gpo_path": "Computer Configuration/Administrative Templates/Windows Components/Remote Desktop Services/Remote Desktop Connection Client",
+      "ms_label": "1 = Enabled",
+      "kind": "registry",
+      "lookups": [
+        {
+          "hive": "HKLM",
+          "key": "Software\\Policies\\Microsoft\\Windows NT\\Terminal Services",
+          "value": "DisablePasswordSaving",
+          "full": "HKLM\\Software\\Policies\\Microsoft\\Windows NT\\Terminal Services\\DisablePasswordSaving"
+        }
+      ],
+      "secedit_item": null,
+      "scored": true,
+      "ms_expected": {
+        "data": "1"
+      }
+    },
+    {
+      "id": "18",
+      "cat": "rdp",
+      "setting": "Always prompt for password upon connection (RD Session Host)",
+      "gpo_path": "Computer Configuration/Administrative Templates/Windows Components/Remote Desktop Services/Remote Desktop Session Host/Security",
+      "ms_label": "1 = Enabled",
+      "kind": "registry",
+      "lookups": [
+        {
+          "hive": "HKLM",
+          "key": "Software\\Policies\\Microsoft\\Windows NT\\Terminal Services",
+          "value": "fPromptForPassword",
+          "full": "HKLM\\Software\\Policies\\Microsoft\\Windows NT\\Terminal Services\\fPromptForPassword"
+        }
+      ],
+      "secedit_item": null,
+      "scored": true,
+      "ms_expected": {
+        "data": "1"
+      }
+    },
+    {
+      "id": "19",
+      "cat": "rdp",
+      "setting": "Do not allow drive redirection (RD Session Host)",
+      "gpo_path": "Computer Configuration/Administrative Templates/Windows Components/Remote Desktop Services/Remote Desktop Session Host/Device and Resource Redirection",
+      "ms_label": "1 = Enabled",
+      "kind": "registry",
+      "lookups": [
+        {
+          "hive": "HKLM",
+          "key": "Software\\Policies\\Microsoft\\Windows NT\\Terminal Services",
+          "value": "fDisableCdm",
+          "full": "HKLM\\Software\\Policies\\Microsoft\\Windows NT\\Terminal Services\\fDisableCdm"
+        }
+      ],
+      "secedit_item": null,
+      "scored": true,
+      "ms_expected": {
+        "data": "1"
+      }
+    },
+    {
+      "id": "20",
+      "cat": "user",
+      "setting": "Configure Windows Defender SmartScreen (Explorer)",
+      "gpo_path": "Computer Configuration/Administrative Templates/Windows Components/File Explorer",
+      "ms_label": "Block = Warn and prevent bypass",
+      "kind": "registry",
+      "lookups": [
+        {
+          "hive": "HKLM",
+          "key": "Software\\Policies\\Microsoft\\Windows\\System",
+          "value": "ShellSmartScreenLevel",
+          "full": "HKLM\\Software\\Policies\\Microsoft\\Windows\\System\\ShellSmartScreenLevel"
+        },
+        {
+          "hive": "HKLM",
+          "key": "Software\\Policies\\Microsoft\\Windows\\System",
+          "value": "EnableSmartScreen",
+          "full": "HKLM\\Software\\Policies\\Microsoft\\Windows\\System\\EnableSmartScreen"
+        }
+      ],
+      "secedit_item": null,
+      "scored": true,
+      "ms_expected": {
+        "data": "Block"
+      }
+    },
+    {
+      "id": "21",
+      "cat": "acct",
+      "setting": "Domain Security GPO (entire GPO: 14-char min, complexity, history 24, lockout 10/10/10, admin lockout)",
+      "gpo_path": "GPO 'MSFT Windows 11 26H2 - Domain Security' (link at domain root)",
+      "ms_label": "Included",
+      "kind": "gpo_presence",
+      "lookups": [],
+      "secedit_item": null,
+      "scored": false,
+      "ms_expected": {
+        "gpo_present": true,
+        "scored": false
+      }
+    },
+    {
+      "id": "N1",
+      "cat": "auth",
+      "setting": "Network security: Configure encryption types allowed for Kerberos",
+      "gpo_path": "Computer Configuration/Windows Settings/Security Settings/Local Policies/Security Options",
+      "ms_label": "Not configured in MS 26H2 baseline (not found in local gpo_settings.csv)",
+      "kind": "registry",
+      "lookups": [
+        {
+          "hive": "HKLM",
+          "key": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\\Kerberos\\Parameters",
+          "value": "SupportedEncryptionTypes",
+          "full": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\\Kerberos\\Parameters\\SupportedEncryptionTypes"
+        }
+      ],
+      "secedit_item": null,
+      "scored": true,
+      "ms_expected": {
+        "not_in_ms": true
+      }
+    },
+    {
+      "id": "N2",
+      "cat": "auth",
+      "setting": "Network security: LDAP client signing requirements",
+      "gpo_path": "Computer Configuration/Windows Settings/Security Settings/Local Policies/Security Options",
+      "ms_label": "Negotiate signing (1)",
+      "kind": "registry",
+      "lookups": [
+        {
+          "hive": "HKLM",
+          "key": "System\\CurrentControlSet\\Services\\LDAP",
+          "value": "LDAPClientIntegrity",
+          "full": "HKLM\\System\\CurrentControlSet\\Services\\LDAP\\LDAPClientIntegrity"
+        }
+      ],
+      "secedit_item": null,
+      "scored": true,
+      "ms_expected": {
+        "data": "1"
+      }
+    },
+    {
+      "id": "N3",
+      "cat": "net",
+      "setting": "Require encryption (Lanman Workstation)",
+      "gpo_path": "Computer Configuration/Administrative Templates/Network/Lanman Workstation",
+      "ms_label": "0 = Disabled (configured in MS 26H2 Computer GPO)",
+      "kind": "registry",
+      "lookups": [
+        {
+          "hive": "HKLM",
+          "key": "Software\\Policies\\Microsoft\\Windows\\LanmanWorkstation",
+          "value": "RequireEncryption",
+          "full": "HKLM\\Software\\Policies\\Microsoft\\Windows\\LanmanWorkstation\\RequireEncryption"
+        }
+      ],
+      "secedit_item": null,
+      "scored": true,
+      "ms_expected": {
+        "data": "0"
+      }
+    },
+    {
+      "id": "N4",
+      "cat": "auth",
+      "setting": "Network security: LAN Manager authentication level",
+      "gpo_path": "Computer Configuration/Windows Settings/Security Settings/Local Policies/Security Options",
+      "ms_label": "5 = Send NTLMv2 response only. Refuse LM & NTLM",
+      "kind": "registry",
+      "lookups": [
+        {
+          "hive": "HKLM",
+          "key": "System\\CurrentControlSet\\Control\\Lsa",
+          "value": "LmCompatibilityLevel",
+          "full": "HKLM\\System\\CurrentControlSet\\Control\\Lsa\\LmCompatibilityLevel"
+        }
+      ],
+      "secedit_item": null,
+      "scored": true,
+      "ms_expected": {
+        "data": "5"
+      }
+    },
+    {
+      "id": "N5",
+      "cat": "net",
+      "setting": "Turn off encryption support (IE Advanced Page / WinINet)",
+      "gpo_path": "Computer Configuration/Administrative Templates/Windows Components/Internet Explorer/Internet Control Panel/Advanced Page",
+      "ms_label": "TLS 1.2 and TLS 1.3",
+      "kind": "registry",
+      "lookups": [
+        {
+          "hive": "HKLM",
+          "key": "Software\\Policies\\Microsoft\\Windows\\CurrentVersion\\Internet Settings",
+          "value": "SecureProtocols",
+          "full": "HKLM\\Software\\Policies\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\SecureProtocols"
+        }
+      ],
+      "secedit_item": null,
+      "scored": true,
+      "ms_expected": {
+        "data": "10240"
+      }
+    }
+  ]
+}

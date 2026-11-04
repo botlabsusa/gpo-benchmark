@@ -1,0 +1,95 @@
+{
+  "baselines": [
+    {
+      "id": "edge-v151",
+      "file": "edge-v151.json",
+      "total": 25,
+      "by_kind": {
+        "registry": 25
+      },
+      "gpos": 1
+    },
+    {
+      "id": "m365-apps-2512",
+      "file": "m365-apps-2512.json",
+      "total": 385,
+      "by_kind": {
+        "registry": 385
+      },
+      "gpos": 6
+    },
+    {
+      "id": "server-2022",
+      "file": "server-2022.json",
+      "total": 338,
+      "by_kind": {
+        "registry": 245,
+        "secedit": 33,
+        "secedit_registry": 31,
+        "audit": 29
+      },
+      "gpos": 7
+    },
+    {
+      "id": "server-2025-2602",
+      "file": "server-2025-2602.json",
+      "total": 390,
+      "by_kind": {
+        "registry": 293,
+        "secedit": 34,
+        "secedit_registry": 33,
+        "audit": 30
+      },
+      "gpos": 7
+    },
+    {
+      "id": "win10-22h2",
+      "file": "win10-22h2.json",
+      "total": 366,
+      "by_kind": {
+        "registry": 278,
+        "secedit": 36,
+        "secedit_registry": 29,
+        "audit": 23
+      },
+      "gpos": 8
+    },
+    {
+      "id": "win11-24h2",
+      "file": "win11-24h2.json",
+      "total": 426,
+      "by_kind": {
+        "secedit": 36,
+        "registry": 335,
+        "secedit_registry": 32,
+        "audit": 23
+      },
+      "gpos": 8
+    },
+    {
+      "id": "win11-25h2",
+      "file": "win11-25h2.json",
+      "total": 425,
+      "by_kind": {
+        "registry": 335,
+        "secedit": 36,
+        "secedit_registry": 31,
+        "audit": 23
+      },
+      "gpos": 8
+    },
+    {
+      "id": "win11-26h2-v2",
+      "file": "win11-26h2-v2.json",
+      "total": 426,
+      "by_kind": {
+        "registry": 336,
+        "secedit": 36,
+        "secedit_registry": 31,
+        "audit": 23
+      },
+      "gpos": 8
+    }
+  ],
+  "note": "Public Microsoft SCT baselines only. Users load their own GPO backups at runtime for comparison."
+}

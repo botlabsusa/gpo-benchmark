@@ -1,0 +1,16 @@
+_private_test/
+baselines-src/microsoft/*.zip
+baselines-src/extracted/
+__pycache__/
+*.pyc
+.venv/
+dist/
+build/
+*.spec
+**/bin/
+**/obj/
+publish/
+*.user
+.vs/
+*.DotSettings.user
+reports/
