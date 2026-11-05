@@ -297,7 +297,7 @@ def main():
     ap.add_argument('--gpo-root', help='Baseline folder containing GPOs/')
     ap.add_argument('--policyrules', help='.PolicyRules file')
     ap.add_argument('--name', required=True, help='Baseline id for output filename')
-    ap.add_argument('--out-dir', default='/workspace/gpo-benchmark/rules')
+    ap.add_argument('--out-dir', default='rules')
     ap.add_argument('--prefer', choices=['gpo', 'policyrules', 'both'], default='gpo',
                     help='gpo=parse backup files; policyrules=parse PolicyRules; both=union preferring gpo')
     args = ap.parse_args()

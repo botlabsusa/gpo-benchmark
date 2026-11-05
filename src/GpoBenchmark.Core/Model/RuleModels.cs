@@ -78,7 +78,7 @@ public sealed class ScoreReport
 {
     public string BaselineId { get; set; } = "";
     public string CandidateLabel { get; set; } = "";
-    public DateTimeOffset GeneratedAt { get; set; } = DateTimeOffset.UtcNow;
+    public DateTimeOffset GeneratedAt { get; set; } = DateTimeOffset.Now;
     public double OverallScore { get; set; }
     public Dictionary<string, double?> CategoryScores { get; set; } = new();
     public List<CategoryWeight> Categories { get; set; } = new();

@@ -131,7 +131,7 @@ Categories and weights (account policy excluded from overall; weights renormaliz
 | PDF | **QuestPDF** Community license (free under $1M USD annual revenue; see https://www.questpdf.com/license/community.html — Professional required above that). License set in code: `QuestPDF.Settings.License = LicenseType.Community`. |
 | Box tooling | Python 3 remains **only** for optional SCT → rules JSON parsing scripts under `scripts/`; not shipped in the EXE. |
 
-Alternatives considered (Python+PyInstaller, Tauri) were deferred once Brent chose .NET 8 WPF.
+Alternatives considered (Python+PyInstaller, Tauri) were deferred once .NET 8 WPF was chosen.
 
 ---
 

@@ -34,6 +34,7 @@ public sealed class ScoringEngine
         {
             BaselineId = ms.BaselineId,
             CandidateLabel = candidateLabel ?? candidate.BaselineId,
+            GeneratedAt = DateTimeOffset.Now,
             OverallScore = overall,
             CategoryScores = catScores,
             Categories = cats,

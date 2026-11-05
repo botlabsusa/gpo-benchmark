@@ -20,6 +20,21 @@ public static class BaselineStore
         PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower
     };
 
+
+    /// <summary>Friendly label for UI dropdowns (id still used for Load).</summary>
+    public static string DisplayNameFor(string baselineId) => baselineId switch
+    {
+        "win11-26h2-v2" => "Windows 11 26H2 (v2) — Microsoft SCT",
+        "win11-25h2" => "Windows 11 25H2 — Microsoft SCT",
+        "win11-24h2" => "Windows 11 24H2 — Microsoft SCT",
+        "win10-22h2" => "Windows 10 22H2 — Microsoft SCT",
+        "server-2025-2602" => "Windows Server 2025 (2602) — Microsoft SCT",
+        "server-2022" => "Windows Server 2022 — Microsoft SCT",
+        "edge-v151" => "Microsoft Edge v151 — Microsoft SCT",
+        "m365-apps-2512" => "Microsoft 365 Apps 2512 — Microsoft SCT",
+        _ => baselineId + " — Microsoft SCT"
+    };
+
     public static IReadOnlyList<string> ListIds()
     {
         var asm = typeof(BaselineStore).Assembly;

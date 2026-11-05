@@ -299,7 +299,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--ms', required=True, help='MS baseline rules JSON')
     ap.add_argument('--candidate', required=True, help='Candidate rules JSON')
-    ap.add_argument('--catalog', default='/workspace/gpo-benchmark/scoring/catalog-win11-26h2-v2.json')
+    ap.add_argument('--catalog', default='scoring/catalog-win11-26h2-v2.json')
     ap.add_argument('--label', default='candidate')
     ap.add_argument('--out')
     args = ap.parse_args()

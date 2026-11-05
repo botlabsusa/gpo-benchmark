@@ -8,13 +8,22 @@
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <AssemblyName>GpoBenchmark</AssemblyName>
     <RootNamespace>GpoBenchmark.App</RootNamespace>
-    <ApplicationIcon />
+    <ApplicationIcon>Assets\GpoBenchmark.ico</ApplicationIcon>
     <PublishSingleFile>true</PublishSingleFile>
     <SelfContained>true</SelfContained>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <IncludeAllContentForSelfExtract>true</IncludeAllContentForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\GpoBenchmark.Core\GpoBenchmark.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Fixtures\*.json" />
+    <Resource Include="Assets\GpoBenchmark.ico" />
   </ItemGroup>
 </Project>

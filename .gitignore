@@ -1,16 +1,36 @@
+# Private / local-only
 _private_test/
+field-tests/
+artifacts/
 baselines-src/microsoft/*.zip
+baselines-src/*.zip
 baselines-src/extracted/
+results/
+logs/
+reports/
+dist/
+publish/
+
+# Build
 __pycache__/
 *.pyc
 .venv/
-dist/
-build/
-*.spec
+.venv-*/
 **/bin/
 **/obj/
-publish/
+build/
+*.spec
 *.user
 .vs/
 *.DotSettings.user
-reports/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Local scratch
+*.log
+tmp/
+.temp/
