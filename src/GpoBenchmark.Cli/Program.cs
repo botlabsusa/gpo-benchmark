@@ -19,14 +19,22 @@ var compare = new Command("compare", "Score an input against a bundled Microsoft
 };
 compare.SetHandler((baseline, input, outPath, label) =>
 {
-    var ms = BaselineStore.Load(baseline);
-    var cand = input.EndsWith(".json", StringComparison.OrdinalIgnoreCase) && !Directory.Exists(input)
-        ? BaselineStore.LoadFromFile(input)
-        : InputLoader.Load(input, label ?? Path.GetFileName(input.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar)));
-    var report = new ScoringEngine().Compare(ms, cand, label ?? cand.BaselineId);
-    WriteReport(report, outPath);
-    Console.WriteLine($"Overall {report.OverallScore:0.0}  full {report.FullBaseline.Matched}/{report.FullBaseline.Total} ({report.FullBaseline.MatchPercent:0.0}%)");
-    Console.WriteLine($"Wrote {outPath}");
+    try
+    {
+        var ms = BaselineStore.Load(baseline);
+        var cand = input.EndsWith(".json", StringComparison.OrdinalIgnoreCase) && !Directory.Exists(input)
+            ? BaselineStore.LoadFromFile(input)
+            : InputLoader.Load(input, label ?? Path.GetFileName(input.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar)));
+        var report = new ScoringEngine().Compare(ms, cand, label ?? cand.BaselineId);
+        WriteReport(report, outPath);
+        Console.WriteLine($"Overall {report.OverallScore:0.0}  full {report.FullBaseline.Matched}/{report.FullBaseline.Total} ({report.FullBaseline.MatchPercent:0.0}%)");
+        Console.WriteLine($"Wrote {outPath}");
+    }
+    catch (Exception ex) when (UserInputErrors.IsUserInputError(ex))
+    {
+        Console.Error.WriteLine($"error: {ex.Message}");
+        Environment.ExitCode = 2;
+    }
 }, baselineOpt, inputOpt, outOpt, labelOpt);
 
 var list = new Command("list-baselines", "List embedded Microsoft baselines");
@@ -137,20 +145,30 @@ var render = new Command("render-report", "Re-render HTML and PDF from an existi
 };
 render.SetHandler((fromJson, outDir) =>
 {
-    var report = JsonReportWriter.Load(fromJson);
-    Directory.CreateDirectory(outDir);
-    WriteReport(report, Path.Combine(outDir, "report.html"));
-    WriteReport(report, Path.Combine(outDir, "report.pdf"));
-    WriteReport(report, Path.Combine(outDir, "report.json"));
-    Console.WriteLine($"Overall {report.OverallScore:0.0}  full {report.FullBaseline.Matched}/{report.FullBaseline.Total} ({report.FullBaseline.MatchPercent:0.0}%)");
-    Console.WriteLine($"Wrote HTML/PDF/JSON -> {outDir}");
+    try
+    {
+        var report = JsonReportWriter.Load(fromJson);
+        Directory.CreateDirectory(outDir);
+        WriteReport(report, Path.Combine(outDir, "report.html"));
+        WriteReport(report, Path.Combine(outDir, "report.pdf"));
+        WriteReport(report, Path.Combine(outDir, "report.json"));
+        Console.WriteLine($"Overall {report.OverallScore:0.0}  full {report.FullBaseline.Matched}/{report.FullBaseline.Total} ({report.FullBaseline.MatchPercent:0.0}%)");
+        Console.WriteLine($"Wrote HTML/PDF/JSON -> {outDir}");
+    }
+    catch (Exception ex) when (UserInputErrors.IsUserInputError(ex))
+    {
+        Console.Error.WriteLine($"error: {ex.Message}");
+        Environment.ExitCode = 2;
+    }
 }, renderIn, renderOut);
 
 var root = new RootCommand("GPO Benchmark - score GPO backups / local scan against Microsoft SCT baselines")
 {
     compare, list, scanLocal, render
 };
-return await root.InvokeAsync(args);
+// Handlers report failures through Environment.ExitCode; returning System.CommandLine's own result alone would hide it.
+var exitCode = await root.InvokeAsync(args);
+return exitCode != 0 ? exitCode : Environment.ExitCode;
 
 static void WriteReport(ScoreReport report, string outPath)
 {

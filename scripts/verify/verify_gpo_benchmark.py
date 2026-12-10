@@ -199,6 +199,18 @@ def main():
     rc, out = run_cli(["list-baselines"])
     check("CLI list-baselines includes win11-26h2-v2", rc == 0 and BASELINE in out.split(), out.strip().replace("\n", ","))
 
+    # ---- A0. bad --input must fail cleanly (one-line error, exit 2, no stack trace)
+    bad_json = os.path.join(WORK, "bad-input.json"); open(bad_json, "w").write("{ not json")
+    for label, bad in (("missing file", os.path.join(WORK, "does-not-exist.json")),
+                       ("malformed JSON", bad_json),
+                       ("unrecognized file", os.path.join(WORK, "result.txt-missing"))):
+        if label == "unrecognized file":
+            bad = os.path.join(WORK, "unrecognized.txt"); open(bad, "w").write("hello")
+        rc, text = run_cli(["compare", "--baseline", BASELINE, "--input", bad, "--out", os.path.join(WORK, "bad.json")])
+        check(f"A0 compare with bad input ({label}) exits 2 with a clean one-line error",
+              rc == 2 and text.lstrip().startswith("error:") and "Unhandled exception" not in text and "   at " not in text,
+              f"rc={rc} {text.strip()[:160]}")
+
     # ---- A. stock baseline vs itself (bundled rules JSON)
     stock_f = compare("A-stock-json", RULES, label="verify-stock")
     if not stock_f: return
